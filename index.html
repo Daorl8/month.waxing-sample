@@ -39,7 +39,7 @@
 <script>document.documentElement.className+=' js';</script>
 <style>
 @font-face{ font-family:"MW En"; font-style:normal; font-weight:400 700; font-display:swap; src:url("mw-figtree-v01.woff2") format("woff2"); }
-@font-face{ font-family:"MW Ko"; font-style:normal; font-weight:300 700; font-display:swap; src:url("mw-pretendard-v01.woff2") format("woff2"); }
+@font-face{ font-family:"MW Ko"; font-style:normal; font-weight:300 700; font-display:swap; src:url("mw-pretendard-v02.woff2") format("woff2"); }
 
 /* 먼스왁싱 · "Clean Index" — 흰 바탕 + 먹색 + 메뉴판 핑크 한 방울 · 정보는 한눈에 */
 :root{
@@ -98,6 +98,9 @@ section[id]{ scroll-margin-top:112px; }
 .hero h1 img{ width:clamp(200px,34vw,340px); }
 .hero .lead{ margin-top:28px; font-size:clamp(1.2rem,2.8vw,1.55rem); font-weight:600; line-height:1.5; text-wrap:balance; }
 .hero .lead2{ margin-top:10px; color:var(--soft); text-wrap:balance; }
+.feats{ list-style:none; margin:18px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+.feats li{ padding:6px 12px; border:1px solid var(--line); border-radius:var(--r); font-size:.9rem; font-weight:600; background:var(--bg); }
+.feats li::before{ content:""; display:inline-block; width:6px; height:6px; margin-right:8px; vertical-align:middle; background:var(--pink); }
 .hero .btns{ margin-top:28px; }
 .hero figure{ margin:0; }
 .hero figure img{ width:100%; aspect-ratio:4/3; object-fit:cover; object-position:50% 62%; border-radius:var(--r); }
@@ -129,19 +132,6 @@ section[id]{ scroll-margin-top:112px; }
 .about .body p:not([class]){ color:var(--soft); text-wrap:balance; }
 .about .body p + p{ margin-top:10px; }
 .about .body .say + p{ margin-top:20px; }
-.points{ list-style:none; margin:clamp(32px,5vw,52px) 0 0; padding:0; display:grid; gap:12px; }
-.points li{ background:var(--bg); border:1px solid var(--line); border-radius:var(--r); padding:22px; }
-.points .n{ font-family:var(--en); font-size:1.2rem; font-weight:600; font-variant-numeric:lining-nums; }
-.points b{ display:block; margin-top:8px; font-size:1.05rem; font-weight:700; }
-.points p:not([class]){ margin-top:6px; color:var(--soft); font-size:.95rem; text-wrap:balance; }
-
-/* 메뉴 */
-.menu{ list-style:none; margin:0; padding:0; display:grid; gap:0; border-top:1px solid var(--ink); }
-.menu li{ display:grid; grid-template-columns:minmax(0,1fr); gap:2px; padding:18px 0; border-bottom:1px solid var(--line); }
-.menu .en{ font-family:var(--en); font-size:.9rem; font-weight:500; color:var(--soft); }
-.menu b{ font-size:1.08rem; font-weight:700; }
-.menu small{ font-size:.9rem; color:var(--soft); }
-.menu-note{ margin-top:18px; color:var(--soft); }
 
 /* 가격 */
 .ptable{ border-top:1px solid var(--ink); }
@@ -155,6 +145,11 @@ section[id]{ scroll-margin-top:112px; }
 .ptable .row.one .v{ grid-column:2 / 4; }
 .pnote{ margin-top:16px; font-size:.9rem; color:var(--soft); }
 .pnote + .pnote{ margin-top:4px; }
+.more{ margin-top:clamp(28px,4vw,40px); padding:22px; background:var(--paper); border-radius:var(--r); }
+.more .k{ font-weight:700; }
+.more ul{ list-style:none; margin:10px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+.more li{ padding:5px 12px; background:var(--bg); border:1px solid var(--line); border-radius:var(--r); font-size:.9rem; }
+.more .pnote{ margin-top:12px; }
 
 /* 예약 */
 .book{ list-style:none; margin:0; padding:0; display:grid; gap:12px; }
@@ -193,10 +188,7 @@ section[id]{ scroll-margin-top:112px; }
 @media (prefers-reduced-motion:reduce){ .js .reveal{ transform:none; transition:opacity .4s ease; } }
 
 @media (min-width:640px){
-  .points{ grid-template-columns:repeat(3,minmax(0,1fr)); }
   .book{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .menu li{ grid-template-columns:9em minmax(0,14em) minmax(0,1fr); gap:16px; align-items:baseline; padding:20px 0; }
-  .menu small{ text-align:right; }
   .ptable .row{ grid-template-columns:minmax(0,1fr) 8em 8em; }
 }
 @media (min-width:900px){
@@ -226,12 +218,12 @@ section[id]{ scroll-margin-top:112px; }
   <div class="wrap bar">
     <a class="logo" href="#top" aria-label="먼스왁싱 처음으로"><img src="mw-mark-v01.webp" alt="" width="200" height="117" /><span>Month Waxing</span><small>먼스왁싱</small></a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#about">About</a><a href="#menu">Menu</a><a href="#price">Price</a><a href="#booking">Booking</a><a href="#visit">Visit</a>
+      <a href="#price">Price</a><a href="#booking">Booking</a><a href="#about">About</a><a href="#visit">Visit</a>
       <a class="btn dark" href="https://m.place.naver.com/place/2091587093/ticket" target="_blank" rel="noopener">네이버 예약</a>
     </nav>
   </div>
   <nav class="snav" aria-label="섹션 바로가기">
-    <a href="#about">About</a><a href="#menu">Menu</a><a href="#price">Price</a><a href="#booking">Booking</a><a href="#visit">Visit</a>
+    <a href="#price">Price</a><a href="#booking">Booking</a><a href="#about">About</a><a href="#visit">Visit</a>
   </nav>
 </header>
 
@@ -242,7 +234,12 @@ section[id]{ scroll-margin-top:112px; }
         <p class="label">Songdo · Hard waxing</p>
         <h1 id="hero-h"><img src="mw-logo-v01.webp" alt="먼스왁싱 MONTH WAXING" width="560" height="368" /></h1>
         <p class="lead">한 달에 한 번<br />가장 편안한 나를 만나는 시간</p>
-        <p class="lead2">송도 하드 왁싱 전문샵 · <span class="nw">원장 1:1 상담 · 시술</span></p>
+        <p class="lead2">송도 하드 왁싱 전문샵</p>
+        <ul class="feats" aria-label="먼스왁싱 특징">
+          <li>원장 1:1 상담 · 시술</li>
+          <li>노더블딥 원칙</li>
+          <li>개별 샤워시설</li>
+        </ul>
         <div class="btns">
           <a class="btn dark" href="https://m.place.naver.com/place/2091587093/ticket" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>네이버 예약</a>
           <a class="btn line" href="https://pf.kakao.com/_PrGxiX" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-kakao"/></svg>카카오톡 문의</a>
@@ -266,48 +263,11 @@ section[id]{ scroll-margin-top:112px; }
     </div>
   </section>
 
-  <section class="sec" id="about" aria-labelledby="about-h">
-    <div class="wrap">
-      <div class="about">
-        <div class="head reveal">
-          <p class="label">About</p>
-          <h2 id="about-h">Hard waxing, <span class="nw">one to one</span></h2>
-        </div>
-        <div class="body reveal">
-          <p class="say">과한 자극은 줄이고<br />불편함은 덜어내고<br />꼼꼼함은 놓치지 않겠습니다.</p>
-          <p>먼스왁싱은 송도에 위치한 하드 왁싱 전문샵입니다. 원장이 직접 상담하고 시술합니다.</p>
-          <p>왁싱이 처음인 고객님부터 꾸준히 관리하시는 고객님까지 편안한 마음으로 방문하실 수 있도록 처음부터 끝까지 세심한 관리해 드리겠습니다</p>
-        </div>
-      </div>
-      <ol class="points">
-        <li class="reveal"><span class="n">01</span><b>1:1 맞춤 시술</b><p>고객님의 피부 상태와 모량, 시술 부위에 맞춰 1:1 맞춤 시술을 진행합니다.</p></li>
-        <li class="reveal"><span class="n">02</span><b>노더블딥</b><p>노더블딥 시술을 원칙으로 합니다.</p></li>
-        <li class="reveal"><span class="n">03</span><b>개별 샤워시설</b><p>개별 샤워시설을 갖춘 프라이빗한 공간에서 편안하게 관리받으실 수 있습니다.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="sec band" id="menu" aria-labelledby="menu-h">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="label">Menu</p>
-        <h2 id="menu-h">What we do</h2>
-      </div>
-      <ul class="menu reveal">
-        <li><span class="en">Brazilian</span><b>브라질리언 왁싱</b><small>여성 · 남성 · 커플</small></li>
-        <li><span class="en">Face</span><b>페이스 왁싱</b><small>헤어라인 · 이마 · 눈썹 · 구렛나루</small></li>
-        <li><span class="en">Body</span><b>바디 왁싱</b><small>겨드랑이 등</small></li>
-        <li><span class="en">Wedding</span><b>웨딩 왁싱</b></li>
-        <li><span class="en">Maternity</span><b>임산부 왁싱</b></li>
-      </ul>
-    </div>
-  </section>
-
   <section class="sec" id="price" aria-labelledby="price-h">
     <div class="wrap">
       <div class="head reveal">
         <p class="label">Price</p>
-        <h2 id="price-h">Price list</h2>
+        <h2 id="price-h">Menu &amp; price</h2>
       </div>
       <div class="ptable reveal" role="table" aria-label="먼스왁싱 가격표">
         <div class="row th" role="row"><span role="columnheader">Menu</span><span role="columnheader">여성</span><span role="columnheader">남성</span></div>
@@ -317,7 +277,7 @@ section[id]{ scroll-margin-top:112px; }
         <div class="row one" role="row"><span role="rowheader">커플 브라질리언<small>프리미엄코스</small></span><span class="v" role="cell">187,000<small>원</small></span></div>
       </div>
       <p class="pnote reveal">VAT 포함되지 않은 가격입니다.</p>
-      <p class="pnote reveal">그 밖의 부위는 카카오톡으로 <span class="nw">문의해 주세요.</span></p>
+      <div class="more reveal"><p class="k">그 밖의 시술</p><ul><li>구렛나루 왁싱</li><li>바디 왁싱</li><li>웨딩 왁싱</li><li>임산부 왁싱</li></ul><p class="pnote">가격은 카카오톡으로 <span class="nw">문의해 주세요.</span></p></div>
     </div>
   </section>
 
@@ -331,6 +291,23 @@ section[id]{ scroll-margin-top:112px; }
         <li class="reveal"><span class="n">01</span><h3>네이버 예약</h3><p>원하시는 날짜와 시간을 골라 바로 예약하세요.</p><a class="btn dark" href="https://m.place.naver.com/place/2091587093/ticket" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>네이버 예약</a></li>
         <li class="reveal"><span class="n">02</span><h3>카카오톡 문의</h3><p>시술 부위나 궁금한 점은 카카오톡 채널로 물어보세요.</p><a class="btn line" href="https://pf.kakao.com/_PrGxiX" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-kakao"/></svg>카카오톡 채널</a></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="about">
+        <div class="head reveal">
+          <p class="label">About</p>
+          <h2 id="about-h">Hard waxing, <span class="nw">one to one</span></h2>
+        </div>
+        <div class="body reveal">
+          <p class="say">과한 자극은 줄이고<br />불편함은 덜어내고<br />꼼꼼함은 놓치지 않겠습니다.</p>
+          <p>먼스왁싱은 송도에 위치한 하드 왁싱 전문샵입니다. 원장이 직접 상담하고 시술합니다.</p>
+          <p>고객님의 피부 상태와 모량, 시술 부위에 맞춰 1:1 맞춤 시술을 진행합니다. 노더블딥 시술을 원칙으로 하며 개별 샤워시설을 갖춘 프라이빗한 공간에서 편안하게 관리받으실 수 있습니다.</p>
+          <p>왁싱이 처음인 고객님부터 꾸준히 관리하시는 고객님까지 편안한 마음으로 방문하실 수 있도록 처음부터 끝까지 세심한 관리해 드리겠습니다</p>
+        </div>
+      </div>
     </div>
   </section>
 
